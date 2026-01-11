@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Silvia & Maskur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37; 
+            --bg-light: #fdfbf7; 
+            --text-dark: #333333;
+            --text-muted: #777777;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .cursive { font-family: 'Great Vibes', cursive; color: var(--primary); font-size: 2.5rem; }
+
+        /* Hero */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Background menggunakan file Happy Wedding.jpeg di folder img */
+            background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), 
+                        url('img/Happy Wedding.jpeg') center/cover;
+            padding: 20px;
+        }
+
+        .btn-gold {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        /* Countdown Style */
+        .countdown-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .count-item {
+            background: var(--white);
+            padding: 10px;
+            min-width: 70px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .count-number { display: block; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .count-label { font-size: 0.7rem; text-transform: uppercase; }
+
+        /* Layout */
+        section { padding: 80px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+
+        .couple-photos { display: flex; flex-direction: column; gap: 40px; align-items: center; margin-top: 40px; }
+        .photo-frame {
+            width: 250px; height: 250px; border-radius: 50%;
+            border: 5px solid var(--white); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden; transition: 0.5s;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .event-card {
+            background: white; padding: 30px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary);
+        }
+
+        /* Buku Tamu Form */
+        .guestbook-form {
+            background: #fff; padding: 30px; border-radius: 15px; text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit;
+        }
+
+        [data-aos] { opacity: 0; transition: 1s; transform: translateY(30px); }
+        .visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+        @media (min-width: 768px) { .couple-photos { flex-direction: row; justify-content: center; } }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <p style="letter-spacing: 3px;">THE WEDDING OF</p>
+        <h1 class="cursive" style="font-size: 3.5rem;">Silvia & Maskur</h1>
+        
+        <div class="countdown-container">
+            <div class="count-item"><span id="days" class="count-number">00</span><span class="count-label">Hari</span></div>
+            <div class="count-item"><span id="hours" class="count-number">00</span><span class="count-label">Jam</span></div>
+            <div class="count-item"><span id="mins" class="count-number">00</span><span class="count-label">Menit</span></div>
+            <div class="count-item"><span id="secs" class="count-number">00</span><span class="count-label">Detik</span></div>
+        </div>
+
+        <button class="btn-gold" onclick="scrollToContent()">Buka Undangan</button>
+    </section>
+
+    <section id="mempelai" data-aos>
+        <h2 class="cursive">Mempelai</h2>
+        <div class="couple-photos">
+            <div class="mempelai-detail">
+                <div class="photo-frame">
+                    <img src="img/silvi.jpeg" alt="Silvia">
+                </div>
+                <h3>Silvia Septi Musliana</h3>
+                <p>Putri ke-4 dari:<br><b>Alm. Bpk. Tobirin & Ibu Munawaroh</b></p>
+            </div>
+            <div class="mempelai-detail">
+                <div class="photo-frame">
+                    <img src="img/maskur.jpeg" alt="Maskur">
+                </div>
+                <h3>Maskur Ubaidillah</h3>
+                <p>Putra ke-2 dari:<br><b>Bpk. Purwanto & Ibu Tukirah, S.Pd.Gr</b></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="acara" data-aos>
+        <div class="event-card">
+            <h2 class="cursive">Akad Nikah</h2>
+            <p><b>Minggu, 19 Juli 2026</b><br>09.00 WIB - Selesai</p>
+            <p style="margin-top: 15px;">Margo Rahayu 2 Kotagajah<br>RT 035 RW 017</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=-4.971052,105.319853" target="_blank" class="btn-gold" style="background: none; color: var(--primary); border: 2px solid var(--primary);">Buka Google Maps</a>
+        </div>
+    </section>
+
+    <section id="bukutamu" data-aos>
+        <h2 class="cursive">Buku Tamu</h2>
+        <p style="margin-bottom: 20px;">Kirimkan ucapan selamat dan doa restu Anda</p>
+        
+        <div class="guestbook-form">
+            <div class="form-group">
+                <label>Nama Anda</label>
+                <input type="text" id="guestName" placeholder="Contoh: Budi Santoso">
+            </div>
+            <div class="form-group">
+                <label>Kehadiran</label>
+                <input type="text" id="attendance" placeholder="Hadir / Tidak Hadir">
+            </div>
+            <div class="form-group">
+                <label>Pesan/Doa</label>
+                <textarea id="guestMessage" rows="4" placeholder="Tuliskan doa terbaik Anda..."></textarea>
+            </div>
+            <button class="btn-gold" style="width: 100%;" onclick="sendToWhatsapp()">Kirim Via WhatsApp</button>
+        </div>
+    </section>
+
+    <section id="penutup" data-aos>
+        <p>Terima kasih atas doa restunya.</p>
+        <h2 class="cursive">Silvia & Maskur</h2>
+    </section>
+
+    <script>
+        function scrollToContent() { document.getElementById('mempelai').scrollIntoView({ behavior: 'smooth' }); }
+
+        // COUNTDOWN LOGIC
+        const targetDate = new Date("July 19, 2026 09:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            if(diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // GUESTBOOK WHATSAPP LOGIC
+        function sendToWhatsapp() {
+            const name = document.getElementById('guestName').value;
+            const attend = document.getElementById('attendance').value;
+            const msg = document.getElementById('guestMessage').value;
+            // Nomor WhatsApp diperbarui sesuai permintaan
+            const phone = "62895322160802"; 
+
+            if(!name || !msg) return alert("Mohon isi nama dan pesan Anda.");
+
+            const text = `Halo Silvia & Maskur, saya *${name}*.\n\nStatus Kehadiran: *${attend}*\n\nUcapan: ${msg}`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // AOS Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-aos]').forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>
